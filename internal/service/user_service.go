@@ -1,0 +1,13 @@
+package service
+
+import (
+	"context"
+)
+
+type UserService interface {
+	CreateUser(ctx context.Context, name string, dob string) (*UserResponse, error)
+	GetUserByID(ctx context.Context, id int32) (*UserResponse, error)
+	UpdateUser(ctx context.Context, id int32, name string, dob string) (*UserResponse, error)
+	DeleteUser(ctx context.Context, id int32) error
+	ListUsers(ctx context.Context) ([]UserResponse, error)
+}
