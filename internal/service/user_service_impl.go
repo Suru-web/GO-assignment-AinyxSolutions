@@ -20,13 +20,13 @@ func NewUserService(repo repository.UserRepository) UserService {
 }
 
 // calculateAge computes age based on DOB and current date
-func calculateAge(dob time.Time) int {
-	now := time.Now()
+func calculateAge(dob time.Time, now time.Time) int {
 	age := now.Year() - dob.Year()
 
-	if now.YearDay() < dob.YearDay() {
+	if now.Month() < dob.Month() || (now.Month() == dob.Month() && now.Day() < dob.Day()) {
 		age--
 	}
+
 
 	return age
 }
@@ -38,7 +38,7 @@ func (s *userService) CreateUser(ctx context.Context, name string, dob string) (
 		return nil, err
 	}
 
-	age := calculateAge(user.Dob.Time)
+	age := calculateAge(user.Dob.Time, time.Now())
 
 	return &UserResponse{
 		ID:   user.ID,
@@ -59,7 +59,7 @@ func (s *userService) GetUserByID(ctx context.Context, id int32) (*UserResponse,
 		return nil, err
 	}
 
-	age := calculateAge(user.Dob.Time)
+	age := calculateAge(user.Dob.Time, time.Now())
 
 	return &UserResponse{
 		ID:   user.ID,
@@ -76,7 +76,7 @@ func (s *userService) UpdateUser(ctx context.Context, id int32, name string, dob
 		return nil, err
 	}
 
-	age := calculateAge(user.Dob.Time)
+	age := calculateAge(user.Dob.Time, time.Now())
 
 	return &UserResponse{
 		ID:   user.ID,
@@ -105,7 +105,7 @@ func (s *userService) ListUsers(ctx context.Context) ([]UserResponse, error) {
 			ID:   user.ID,
 			Name: user.Name,
 			Dob:  user.Dob.Time.Format("2006-01-02"),
-			Age:  calculateAge(user.Dob.Time),
+			Age:  calculateAge(user.Dob.Time, time.Now()),
 		})
 	}
 
