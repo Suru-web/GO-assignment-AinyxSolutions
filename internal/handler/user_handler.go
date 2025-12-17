@@ -8,17 +8,22 @@ import (
 
 	"github.com/Suru-web/go-user-api/internal/service"
 )
+
+// UserHandler handles HTTP requests related to users
 type UserHandler struct {
 	service  service.UserService
 	validate *validator.Validate
 }
 
+// NewUserHandler creates a new handler with service dependency
 func NewUserHandler(service service.UserService) *UserHandler {
 	return &UserHandler{
 		service:  service,
 		validate: validator.New(),
 	}
 }
+
+// CreateUser handles user creation requests
 func (h *UserHandler) CreateUser(c *fiber.Ctx) error {
 	var req CreateUserRequest
 
@@ -37,6 +42,8 @@ func (h *UserHandler) CreateUser(c *fiber.Ctx) error {
 
 	return c.Status(fiber.StatusCreated).JSON(user)
 }
+
+// GetUserByID returns user details by ID
 func (h *UserHandler) GetUserByID(c *fiber.Ctx) error {
 	idParam := c.Params("id")
 	id, err := strconv.Atoi(idParam)
@@ -51,6 +58,8 @@ func (h *UserHandler) GetUserByID(c *fiber.Ctx) error {
 
 	return c.JSON(user)
 }
+
+// UpdateUser updates an existing user's details
 func (h *UserHandler) UpdateUser(c *fiber.Ctx) error {
 	idParam := c.Params("id")
 	id, err := strconv.Atoi(idParam)
@@ -74,6 +83,8 @@ func (h *UserHandler) UpdateUser(c *fiber.Ctx) error {
 
 	return c.JSON(user)
 }
+
+// ListUsers returns all users
 func (h *UserHandler) ListUsers(c *fiber.Ctx) error {
 	users, err := h.service.ListUsers(c.Context())
 	if err != nil {
@@ -83,6 +94,7 @@ func (h *UserHandler) ListUsers(c *fiber.Ctx) error {
 	return c.JSON(users)
 }
 
+// DeleteUser removes a user by ID
 func (h *UserHandler) DeleteUser(c *fiber.Ctx) error {
 	idParam := c.Params("id")
 	id, err := strconv.Atoi(idParam)

@@ -13,6 +13,7 @@ import (
 	"github.com/Suru-web/go-user-api/internal/service"
 )
 
+// Main entry point
 func main() {
 	cfg := config.Load()
 
@@ -43,6 +44,4 @@ func main() {
 
 	log.Println("Server running on http://localhost:3000")
 	log.Fatal(app.Listen(":3000"))
-
-	_ = queries // silence unused warning for now
 }

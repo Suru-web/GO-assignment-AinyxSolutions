@@ -12,12 +12,14 @@ type userService struct {
 	repo repository.UserRepository
 }
 
+// NewUserService creates a new service with injected repository
 func NewUserService(repo repository.UserRepository) UserService {
 	return &userService{
 		repo: repo,
 	}
 }
 
+// calculateAge computes age based on DOB and current date
 func calculateAge(dob time.Time) int {
 	now := time.Now()
 	age := now.Year() - dob.Year()
@@ -29,6 +31,7 @@ func calculateAge(dob time.Time) int {
 	return age
 }
 
+// CreateUser creates a user and returns response with calculated age
 func (s *userService) CreateUser(ctx context.Context, name string, dob string) (*UserResponse, error) {
 	user, err := s.repo.CreateUser(ctx, name, dob)
 	if err != nil {
@@ -45,6 +48,7 @@ func (s *userService) CreateUser(ctx context.Context, name string, dob string) (
 	}, nil
 }
 
+// GetUserByID fetches a user and calculates age dynamically
 func (s *userService) GetUserByID(ctx context.Context, id int32) (*UserResponse, error) {
 	user, err := s.repo.GetUserByID(ctx, id)
 	if err != nil {
@@ -65,6 +69,7 @@ func (s *userService) GetUserByID(ctx context.Context, id int32) (*UserResponse,
 	}, nil
 }
 
+// UpdateUser updates user details and recalculates age
 func (s *userService) UpdateUser(ctx context.Context, id int32, name string, dob string) (*UserResponse, error) {
 	user, err := s.repo.UpdateUser(ctx, id, name, dob)
 	if err != nil {
@@ -81,10 +86,12 @@ func (s *userService) UpdateUser(ctx context.Context, id int32, name string, dob
 	}, nil
 }
 
+// DeleteUser removes a user by ID
 func (s *userService) DeleteUser(ctx context.Context, id int32) error {
 	return s.repo.DeleteUser(ctx, id)
 }
 
+// ListUsers returns all users with dynamically calculated age
 func (s *userService) ListUsers(ctx context.Context) ([]UserResponse, error) {
 	users, err := s.repo.ListUsers(ctx)
 	if err != nil {

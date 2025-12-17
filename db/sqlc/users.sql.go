@@ -22,6 +22,7 @@ type CreateUserParams struct {
 	Dob  pgtype.Date
 }
 
+// CreateUser inserts a new user row and returns the created record
 func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, error) {
 	row := q.db.QueryRow(ctx, createUser, arg.Name, arg.Dob)
 	var i User
@@ -34,6 +35,7 @@ DELETE FROM users
 WHERE id = $1
 `
 
+// DeleteUser deletes a user row by ID
 func (q *Queries) DeleteUser(ctx context.Context, id int32) error {
 	_, err := q.db.Exec(ctx, deleteUser, id)
 	return err
@@ -45,6 +47,7 @@ FROM users
 WHERE id = $1
 `
 
+// GetUserByID fetches a single user by ID
 func (q *Queries) GetUserByID(ctx context.Context, id int32) (User, error) {
 	row := q.db.QueryRow(ctx, getUserByID, id)
 	var i User
@@ -58,6 +61,7 @@ FROM users
 ORDER BY id
 `
 
+// ListUsers retrieves all users ordered by ID
 func (q *Queries) ListUsers(ctx context.Context) ([]User, error) {
 	rows, err := q.db.Query(ctx, listUsers)
 	if err != nil {
@@ -85,12 +89,14 @@ WHERE id = $1
 RETURNING id, name, dob
 `
 
+// UpdateUserParams defines input parameters for updating a user
 type UpdateUserParams struct {
 	ID   int32
 	Name string
 	Dob  pgtype.Date
 }
 
+// UpdateUser updates a user record and returns the updated row
 func (q *Queries) UpdateUser(ctx context.Context, arg UpdateUserParams) (User, error) {
 	row := q.db.QueryRow(ctx, updateUser, arg.ID, arg.Name, arg.Dob)
 	var i User
